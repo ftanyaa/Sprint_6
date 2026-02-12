@@ -16,3 +16,5 @@ class MainPageLocators:
     ]
     TOP_ORDER_BUTTON = (By.XPATH, "//button[text()='Заказать']")
     BOTTOM_ORDER_BUTTON = (By.XPATH, "//div[contains(@class,'Home_FinishButton')]/button")
+    SCOOTER_LOGO = (By.XPATH, "//a[@class='Header_LogoScooter__3lsAR']")
+    YANDEX_LOGO = (By.XPATH, "//a[contains(@href,'yandex')]")

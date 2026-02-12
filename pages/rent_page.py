@@ -1,6 +1,5 @@
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from locators.rent_page_locators import RentPageLocators
 
@@ -17,7 +16,11 @@ class RentPage:
         date_input.send_keys(Keys.ENTER)
         self.driver.execute_script("arguments[0].dispatchEvent(new Event('change'))", date_input)
 
-        self.driver.find_element(*RentPageLocators.PERIOD_DROPDOWN).click()
+        period_dropdown = WebDriverWait(self.driver, 10).until(
+            EC.element_to_be_clickable(RentPageLocators.PERIOD_DROPDOWN)
+        )
+        period_dropdown.click()
+
         if period == "сутки":
             self.driver.find_element(*RentPageLocators.PERIOD_OPTION_DAY).click()
         else:
@@ -30,7 +33,7 @@ class RentPage:
 
     def confirm_order(self):
         order_btn = WebDriverWait(self.driver, 10).until(
-            EC.element_to_be_clickable((By.XPATH, "//*[@id='root']/div/div[2]/div[3]/button[2]"))
+            EC.element_to_be_clickable(RentPageLocators.ORDER_BUTTON)
         )
         order_btn.click()
 
@@ -41,5 +44,5 @@ class RentPage:
 
     def is_order_created(self):
         return WebDriverWait(self.driver, 10).until(
-            EC.visibility_of_element_located((By.CLASS_NAME, "Order_ModalHeader__3FDaJ"))
+            EC.visibility_of_element_located(RentPageLocators.SUCCESS_TEXT)
         ).is_displayed()
